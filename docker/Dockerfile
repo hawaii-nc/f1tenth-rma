@@ -18,11 +18,15 @@ RUN git clone https://github.com/f1tenth/f1tenth_gym.git /f1tenth_gym \
     && pip3 install --no-cache-dir -e .
 
 RUN pip3 install --no-cache-dir torch==2.1.2 --index-url https://download.pytorch.org/whl/cpu \
-    && pip3 install --no-cache-dir "gymnasium==0.29.1" pyyaml "scipy<1.11" tensorboard matplotlib pytest
+    && pip3 install --no-cache-dir "gymnasium==0.29.1" pyyaml "scipy<1.11" tensorboard matplotlib "pytest>=7"
 
 # TUMFTM raceline optimizer (only for regenerating racelines): broken quadprog wheel fix
 #   pip3 install --no-binary quadprog --force-reinstall --no-deps quadprog
 
 WORKDIR /f1tenth-rma
-ENV PYTHONPATH=/f1tenth-rma/src/f1tenth_research
+# f1tenth_gym goes on PYTHONPATH as in route A of docs/REPRODUCE.md: with setuptools 65 on
+# Ubuntu's Python, the editable install above is recorded in a folder Python does not search.
+ENV PYTHONPATH=/f1tenth-rma/src/f1tenth_research:/f1tenth_gym/gym \
+    PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
+# (ROS Foxy registers pytest plugins that do not work with pytest 7+; the tests need none.)
 CMD ["bash"]
