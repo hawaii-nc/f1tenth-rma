@@ -4,7 +4,7 @@ Code, trained models and raw results for the workshop paper in [`paper/latex/mai
 
 Nathan Chong (University of Hawaiʻi at Mānoa) and Venkata Prashant Modekurthy (University of Nevada, Las Vegas). This work was done through the NSF REU Site in Smart Cities at UNLV (Award #2349616), summer and fall 2026.
 
-New to the project? Start with [docs/HANDOFF.md](docs/HANDOFF.md).
+New to the project? Follow [docs/PROCEDURE.md](docs/PROCEDURE.md) (from a new account to experiments on the car), with [docs/HANDOFF.md](docs/HANDOFF.md) for the current state and priorities.
 
 ## Overview
 

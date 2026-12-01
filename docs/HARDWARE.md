@@ -8,8 +8,8 @@
 | Compute | NVIDIA Jetson, L4T R35.4.1 = **JetPack 5.1.2** (earlier notes say "JetPack 5.4.1", which does not exist; check with `cat /etc/nv_tegra_release`), Python 3.8 |
 | Software | ROS 2 Foxy; PyTorch 2.1.0 (user install); numpy; slam_toolbox; F1TENTH particle_filter dependencies, including range_libc |
 | Sensors used by the policy | 2-D LiDAR (1080 beams → 108 used) and wheel odometry (`/odom`). No IMU, map or pose in the observation |
-| Car stack | `ros2 launch f1tenth_unlv_veh stack_aeb_launch.py` (UNLV vehicle package with AEB) |
-| Teleop | PS controller: hold **R2** for autonomous; release R2 or hold **L1** for manual override |
+| Car stack | `ros2 launch f1tenth_unlv_veh stack_aeb_launch.py` in July 2026 (UNLV vehicle package with AEB). Lab 3 uses `stack_launch.py`; see below |
+| Teleop | July 2026: hold **R2** for autonomous; release R2 or hold **L1** for manual override. Lab 3 (Feb 2026): with `stack_launch.py`, hold **R1** for autonomous and **L1** for manual; with `stack_aeb_launch.py`, `/drive` overrides manual. Confirm on the car ([PROCEDURE.md](PROCEDURE.md), section 7.3) |
 | Network | No internet on campus; software installs go through lab staff. Copy models with `scp` |
 | Power board | AE170_PDU_02.04: 19 V output rated 4 A (76 W) |
 

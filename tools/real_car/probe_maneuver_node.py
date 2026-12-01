@@ -3,7 +3,8 @@
 Stage 1 of docs/REAL_CAR_PROBE_PLAN.md: the open-loop braking-probe maneuver on
 the real car, logged to CSV for tools/real_car/analyze_probe_trials.py.
 
-UNTESTED ON HARDWARE (written without ROS 2 or the car). Check topic names with
+Not yet run on the car. It has run in ROS 2 Foxy against f1tenth_gym_ros (Dec 2026,
+docs/PROCEDURE.md), so the timing and logging work. On the car, check topic names with
 `ros2 topic list` first, keep the car on a straight of >= 4 m, e-stop in hand.
 
 Each trial, driven straight (steering 0):

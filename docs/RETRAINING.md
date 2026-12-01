@@ -31,7 +31,7 @@ So Phase 1 (π, μ, V), Phase 2 (φ) and every experiment were rerun on the fixe
 # simulator: f1tenth_gym @ 4fdb9c7 (Docker image, or PYTHONPATH=<checkout>/gym with gym 0.26 + numba)
 python tools/prepare_tracks.py            # 13 drivable *_tight tracks (per-track scale)
 tmux new -s retrain 'bash tools/retrain_all.sh 2>&1 | tee runs/retrain_all.log'
-QUICK=1 bash tools/retrain_all.sh         # minutes-long smoke run of every stage
+QUICK=1 bash tools/retrain_all.sh         # smoke run of every stage, about 30 min on 4 cores
 ```
 
 `tools/retrain_all.sh` is resumable (each stage is skipped if its output exists):

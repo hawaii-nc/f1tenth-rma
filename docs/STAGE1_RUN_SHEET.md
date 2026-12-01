@@ -21,7 +21,7 @@ One page to take to the lab. Background and pass criterion: [REAL_CAR_PROBE_PLAN
 | Odometry rate | `ros2 topic hz /odom` | Hz (the simulator assumes 50) |
 | LiDAR rate and view | `ros2 topic hz /scan`; `ros2 topic echo /scan --once \| head -8` | Hz (assumed 40); `angle_min`, `angle_max` (assumed ±135°) |
 | Bench run, **wheels off the ground** | `python3 ~/probe_maneuver_node.py --surface bench --trial 0 --out ~/bench.csv` | wheels spin ~1.5 s, dip briefly, spin 1 s, stop |
-| Dead-man | does `/drive` move the car only while R2 is held? | yes / no |
+| Dead-man | does `/drive` move the car only while the autonomous button is held (R2 in July 2026, R1 in Lab 3)? | yes / no, which button |
 | AEB | does the stack's emergency brake trigger when the car approaches the wall? | distance at which it triggers |
 
 If the wheels do not turn in the bench run, the drive topic or the dead-man is the cause, not the node. If AEB triggers during a trial, move the start line back.

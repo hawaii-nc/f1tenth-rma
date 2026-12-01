@@ -15,7 +15,7 @@ export PYTHONPATH=$PWD/../f1tenth_gym/gym:$PWD/src/f1tenth_research
 python -m pytest -q tests          # 83 tests; without the simulator on PYTHONPATH one is skipped
 ```
 
-**B. Docker image** (ROS 2 Foxy, Python 3.8, as on the car's Jetson):
+**B. Docker image** (ROS 2 Foxy, Python 3.8, as on the car's Jetson; fixed in December 2026 so the simulator and the tests are found inside it):
 
 ```bash
 docker build -t f1tenth-rma -f docker/Dockerfile .
@@ -44,7 +44,7 @@ python experiments/e1_e2_calibration.py -n 100 --grips 0.4 --n-boot 0 \
 python tools/compare_runs.py /tmp/repro results/retrain_nov2026/real/slipdr/seed0/nominal/e1_e2/run
 ```
 
-Expected: crash counts Oracle 2, φ 41, Blind 86 of 100, and all 300 episodes identical (checked Nov 13, 2026).
+Expected: crash counts Oracle 2, φ 41, Blind 86 of 100, and all 300 episodes identical (checked Nov 13 and Dec 1, 2026). In the Docker image (route B) the crash counts and every episode's outcome and length match too, but some floating-point columns differ in the last digits (older numpy and torch), so `compare_runs.py` reports fewer than 300 identical in every column.
 
 ## 3. Train
 
@@ -59,7 +59,7 @@ Each suite trains what it needs if the checkpoint is missing, then evaluates; al
 | Memory and probe-rate arms | `tools/amendment11_suite.sh` | two φ variants | |
 | Cold start | `tools/amendment12_suite.sh` | nothing (evaluation only) | ~1.5 h |
 
-`QUICK=1 bash tools/retrain_all.sh` is a minutes-long smoke run of every stage. Details and the checks to do before a long run: [RETRAINING.md](RETRAINING.md). Configs: `configs/real_*.yaml` (R), `configs/retrain_*.yaml` (original, P1, P2, Q).
+`QUICK=1 bash tools/retrain_all.sh` is a smoke run of every stage (about 30 minutes on 4 cores). Details and the checks to do before a long run: [RETRAINING.md](RETRAINING.md). Configs: `configs/real_*.yaml` (R), `configs/retrain_*.yaml` (original, P1, P2, Q).
 
 ## 4. Evaluate, figures, paper
 
@@ -94,7 +94,7 @@ ros2 launch f1tenth_unlv_veh stack_aeb_launch.py        # car stack (terminal 1)
 
 The node defaults match the car models: 100 Hz, braking probe of −1.0 m/s (`--probe 1` turns it on; the start scripts do). **The node has not run on hardware in this form.** Do Stage 1 of [REAL_CAR_PROBE_PLAN.md](REAL_CAR_PROBE_PLAN.md) first.
 
-**Safety:** secure the car (wheels off the ground) for first tests. Hold R2 to engage; release R2, or hold L1, for manual override. The policy caps speed at 3.0 m/s. `--shield` adds the ACDA / grip-adaptive speed shield (off by default; it can only lower speed).
+**Safety:** secure the car (wheels off the ground) for first tests. In July 2026: hold R2 to engage; release R2, or hold L1, for manual override. Lab 3 documents R1 with `stack_launch.py` instead; confirm which launch file gives a dead-man on VADER before the first run ([PROCEDURE.md](PROCEDURE.md), section 7.3). The policy caps speed at 3.0 m/s. `--shield` adds the ACDA / grip-adaptive speed shield (off by default; it can only lower speed).
 
 ## 6. Real-car trials and analysis
 

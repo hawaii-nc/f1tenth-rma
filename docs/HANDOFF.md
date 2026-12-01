@@ -16,6 +16,8 @@ The July 2026 pipeline had seven bugs (C16–C24 in [BUGS_AND_LESSONS.md](BUGS_A
 
 ## Getting started
 
+The full step-by-step version, lined up with the unlv-f1 labs and the car setup, is [PROCEDURE.md](PROCEDURE.md). In short:
+
 1. Read the summary of [RESULTS_NOV2026.md](RESULTS_NOV2026.md), then [SIM_TO_REAL.md](SIM_TO_REAL.md) and [REAL_CAR_PROBE_PLAN.md](REAL_CAR_PROBE_PLAN.md).
 2. Install and run the tests: `pip install -r requirements-dev.txt && pytest -q tests`. There are 83 tests; one is skipped if f1tenth_gym is not on the path.
 3. Set up the simulator as described in [REPRODUCE.md](REPRODUCE.md) (f1tenth_gym at commit 4fdb9c7, then `python tools/prepare_tracks.py`). Section 2 of that page reruns one published result as a check.
