@@ -19,7 +19,7 @@ RUNS=${RMA_RUNS_DIR:-~/rma_deploy_ws/runs}
 SEED=${RMA_SEED:-0}
 POLICY=${RMA_POLICY:-$RUNS/real_phase1_seed$SEED/final.pt}
 [[ -f $POLICY ]] || { echo "missing policy checkpoint: $POLICY" >&2; exit 1; }
-exec ~/rma_deploy_ws/install/rma_deploy_pkg/bin/rma_deployment_node \
+exec ros2 run rma_deploy_pkg rma_deployment_node \
     --actor_critic "$POLICY" \
     --probe "${RMA_PROBE:-1}" \
     --odom_topic /odom \

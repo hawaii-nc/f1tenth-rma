@@ -21,7 +21,7 @@ POLICY=${RMA_POLICY:-$RUNS/real_phase1_seed$SEED/final.pt}
 PHI=${RMA_PHI:-$RUNS/real_phase2_slipdr_seed$SEED/final.pt}
 [[ -f $POLICY ]] || { echo "missing policy checkpoint: $POLICY" >&2; exit 1; }
 [[ -f $PHI ]] || { echo "missing adaptation checkpoint: $PHI" >&2; exit 1; }
-exec ~/rma_deploy_ws/install/rma_deploy_pkg/bin/rma_deployment_node \
+exec ros2 run rma_deploy_pkg rma_deployment_node \
     --actor_critic "$POLICY" \
     --adaptation "$PHI" \
     --probe "${RMA_PROBE:-1}" \
