@@ -1,0 +1,15 @@
+# Used on top of the lab's f1tenth_gym_ros/docker-compose.yml (sim/start.sh does this):
+#
+#   docker compose -f ~/sim_ws/src/f1tenth_gym_ros/docker-compose.yml -f sim/docker-compose.yml up -d
+#
+# It runs the sim service from f1tenth_rma_sim (the same image plus PyTorch) and mounts
+# this repository at /f1tenth-rma, the same way Labs 2 and 3 mount their workspaces.
+services:
+  sim:
+    image: f1tenth_rma_sim
+    build:
+      context: ${RMA_REPO:?set RMA_REPO to the path of this repository}/sim
+    volumes:
+      - ${RMA_REPO}:/f1tenth-rma
+    environment:
+      - RMA_REPO=/f1tenth-rma
