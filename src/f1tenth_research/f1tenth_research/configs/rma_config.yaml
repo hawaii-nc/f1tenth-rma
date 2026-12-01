@@ -25,9 +25,9 @@ environment:
     disturbance_timing: [0.3, 0.9]  # When (fraction of episode) to apply
     disturbance_magnitude: 0.3  # Friction reduction severity
   
-  # Reward function (Paper 1 = Baseline RMA, Paper 2 adds wall_proximity)
+  # Reward function (baseline RMA; the physics-limit-aware variant adds wall_proximity)
   reward:
-    use_wall_proximity: false    # true = Physics-Limit-Aware RMA (Paper 2)
+    use_wall_proximity: false    # true = physics-limit-aware variant
     weight_progress: 5.0
     weight_wall_proximity: 0.2
     weight_smoothness: 0.05

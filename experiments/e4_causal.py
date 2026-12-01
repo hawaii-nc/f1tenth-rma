@@ -3,7 +3,7 @@
 E4: Causal intervention: is the car's caution caused by its belief about grip?
 
 Same checkpoint, swapped intrinsics at test time (project record §9.6;
-Paper 2 methodology Part C/D):
+July safety-evaluation methodology, parts C/D):
 
   at LOW true grip (default 0.4):
     blindfold     z = μ(grip = 1.0)  : told grip is fine when it is not

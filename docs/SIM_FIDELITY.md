@@ -53,16 +53,16 @@ python -m f1tenth_research.training.phase2_adaptation --tire_model friction_circ
 
 Or set `environment.tire_model: friction_circle` in a config. Every experiment's `summary.json` records the tire model it used.
 
-Two ways to use it in the paper:
+Two ways to use it:
 
 1. **Robustness check (cheap).** Evaluate the existing policy and φ, trained on the linear tire, under the friction-circle tire. Does φ-RMA still sit between Oracle and Blind, and does Blind now crash (spin) more at low grip?
 2. **Train on it (stronger).** Retrain Phase 1 and φ with `friction_circle`, ideally with the speed cap raised (HANDOFF item 5), so that exceeding the limit actually costs something during training.
 
-The advisor's suggestion (Oct 31, 2026): if no sim tire model is representative enough, *learning on the fly on the real car* to avoid losing grip could be a novel full-paper contribution. Train on this model first; how far its predictions diverge from VADER's behaviour is evidence for that argument.
+The advisor's suggestion (Oct 31, 2026): if no sim tire model is representative enough, *learning on the fly on the real car* to avoid losing grip could be a new contribution of its own. Train on this model first; how far its predictions diverge from VADER's behaviour is evidence for that argument.
 
-**Recommendation for the Feb 2027 workshop paper:**
+**When reporting results:**
 
-- State the linear-tire limitation explicitly. Reviewers who know vehicle dynamics will ask about it.
+- State the linear-tire limitation explicitly. Anyone who knows vehicle dynamics will ask about it.
 - Present E1/E2 as "the policy asks for less grip when it believes grip is low" (behavioural calibration), which the linear model *can* show.
 - Run the friction-circle robustness check above (no retraining needed for option 1).
 

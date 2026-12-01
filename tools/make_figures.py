@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Paper figures from results/retrain_nov2026 (no new runs). Writes PDF + PNG to paper/figures/.
+Result figures from results/retrain_nov2026 (no new runs). Writes PNG files to docs/figures/.
 
-  fig1_crash_vs_grip   crash rate vs grip, Oracle / phi / Blind, ideal sensors (Q) and car sensors (R),
-                       mean over 3 training seeds, min-max band
-  fig2_frontier        speed on full grip vs crash at grip 0.4: phi vs a fixed speed limit (Q, seed 0)
-  fig3_readability     grip R2 of phi's estimate (E5) by configuration
-  fig4_slip            crash at grip 0.4 under five wheel-slip models: phi_R, phi_DR, Blind (seed 0)
+  crash_vs_grip         crash rate vs grip, Oracle / phi / Blind, ideal sensors (Q) and car sensors (R),
+                        mean over 3 training seeds, min-max band
+  speed_limit_frontier  speed on full grip vs crash at grip 0.4: phi vs a fixed speed limit (Q, seed 0)
+  grip_readability      grip R2 of phi's estimate (E5) by configuration
+  slip_robustness       crash at grip 0.4 under five wheel-slip models: phi_R, phi_DR, Blind (seed 0)
 
     python tools/make_figures.py
 """
@@ -20,7 +20,7 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[1]
 RES = REPO / 'results/retrain_nov2026'
-OUT = REPO / 'paper/figures'
+OUT = REPO / 'docs/figures'
 # Categorical slots 1-4 of the reference palette (validated: tools in the dataviz skill), fixed order:
 # Oracle, phi, Blind, capped Blind. Two sit below 3:1 contrast, so every series is direct-labeled
 # and has its own marker.
@@ -33,7 +33,7 @@ plt.rcParams.update({
     'font.family': 'DejaVu Sans', 'font.size': 8, 'axes.edgecolor': INK2, 'axes.labelcolor': INK,
     'xtick.color': INK2, 'ytick.color': INK2, 'axes.linewidth': 0.6, 'axes.grid': True,
     'grid.color': GRID, 'grid.linewidth': 0.5, 'axes.spines.top': False, 'axes.spines.right': False,
-    'legend.frameon': False, 'figure.dpi': 200, 'savefig.bbox': 'tight', 'pdf.fonttype': 42})
+    'legend.frameon': False, 'figure.dpi': 200, 'savefig.bbox': 'tight'})
 
 
 def summary(run):
@@ -42,10 +42,9 @@ def summary(run):
 
 def save(fig, name):
     OUT.mkdir(parents=True, exist_ok=True)
-    for ext in ('pdf', 'png'):
-        fig.savefig(OUT / f'{name}.{ext}')
+    fig.savefig(OUT / f'{name}.png')
     plt.close(fig)
-    print('wrote', OUT / f'{name}.pdf')
+    print('wrote', OUT / f'{name}.png')
 
 
 def fig1():
@@ -75,7 +74,7 @@ def fig1():
     axes[0].set_ylabel('crash rate')
     axes[0].set_ylim(-0.02, 1.0)
     axes[1].legend(loc='upper left', fontsize=7)
-    save(fig, 'fig1_crash_vs_grip')
+    save(fig, 'crash_vs_grip')
 
 
 def fig2():
@@ -104,7 +103,7 @@ def fig2():
     ax.set_ylim(-0.04, 0.55)
     ax.set_xlim(1.35, 2.25)
     ax.legend(loc='upper left', fontsize=6.5)
-    save(fig, 'fig2_frontier')
+    save(fig, 'speed_limit_frontier')
 
 
 def fig3():
@@ -130,7 +129,7 @@ def fig3():
     ax.set_xlim(0, 1.05)
     ax.set_xlabel('grip R² of φ\'s estimate (E5)')
     ax.grid(axis='y', visible=False)
-    save(fig, 'fig3_readability')
+    save(fig, 'grip_readability')
 
 
 def fig4():
@@ -157,7 +156,7 @@ def fig4():
     ax.set_ylim(0, 1.0)
     ax.legend(loc='lower left', fontsize=6.5)
     ax.set_xlabel('wheel-slip model at test time')
-    save(fig, 'fig4_slip')
+    save(fig, 'slip_robustness')
 
 
 if __name__ == '__main__':

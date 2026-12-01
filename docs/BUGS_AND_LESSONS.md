@@ -42,7 +42,7 @@ Found in November 2026, when the pipeline was first run end to end on the real f
 
 **The July checkpoints cannot drive the rebuilt environment.** At nominal grip with no noise, `phase1_v42.pt` crashes within about 100 steps on every track, including the IMS oval (min radius 4.8 m), while the expert laps it. None of these variants fixed it: flipped LiDAR, the deployment footprint margin, a 50 Hz policy, the June `v_des` scaling, or `ttc_thresh` 0.005. The lab environment differed in ways that were never saved (RECONSTRUCTION.md lists the low-confidence parts). So the whole pipeline was retrained: see [RETRAINING.md](RETRAINING.md).
 
-**Consequence for results.** All July sim numbers (E0, E1/E2, E4, E5) come from a pipeline with some subset of C1–C9. The lab copy may have fixed some of these: the July 21 slides say a physics-injection fix landed before E3. That is why the July results page (docs/RESULTS.md, now on the branch `archive/full-record-nov2026`) marks them *pre-fix* and [HANDOFF.md](HANDOFF.md) puts the re-runs first.
+**Consequence for results.** All July sim numbers (E0, E1/E2, E4, E5) come from a pipeline with some subset of C1–C9. The lab copy may have fixed some of these: the July 21 slides say a physics-injection fix landed before E3. That is why the July results page (docs/RESULTS.md, now at commit `0c2475a` in this repository's history) marks them *pre-fix* and [HANDOFF.md](HANDOFF.md) puts the re-runs first.
 
 ## 2. Found and fixed during the summer (project record, July 1)
 
@@ -71,6 +71,6 @@ Found in November 2026, when the pipeline was first run end to end on the real f
 2. **Never wrap an imitation or reward signal in `except Exception: pass`.** A missing signal must be loud.
 3. **The expert is the most critical upstream dependency.** Assert the expert's action distribution (and that it exists) before every long run.
 4. **Trust driving metrics over reward totals.** A reward near zero once turned out to be a scaling artifact.
-5. **Rescale hyperparameters to your training budget.** Paper decay constants assume 10–100× more steps.
+5. **Rescale hyperparameters to your training budget.** Published decay constants assume 10–100× more steps.
 6. **Know your simulator's physics** before claiming a safety result. See [SIM_FIDELITY.md](SIM_FIDELITY.md).
 7. **Check that every network you think you are training actually changes.** Compare its weights before and after one update, or count the optimizer's state entries. C21 survived all summer because the oracle still worked: a random projection of e still carries the information. `eval/sanity_check_rollout.py` now checks the encoder too.

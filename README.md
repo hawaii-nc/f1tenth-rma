@@ -1,8 +1,8 @@
-# You Cannot See Grip Without Using It: Active Probing for Rapid Motor Adaptation in Autonomous Racing
+# F1TENTH grip adaptation: Rapid Motor Adaptation with an active braking probe
 
-Code, trained models and raw results for the workshop paper in [`paper/latex/main.pdf`](paper/latex/main.pdf).
+Code, trained models and raw results for teaching an F1TENTH car to sense tire grip and slow down on its own: training in simulation, evaluation, and the ROS 2 node for the lab's car (VADER).
 
-Nathan Chong (University of Hawaiʻi at Mānoa) and Venkata Prashant Modekurthy (University of Nevada, Las Vegas). This work was done through the NSF REU Site in Smart Cities at UNLV (Award #2349616), summer and fall 2026.
+Started by Nathan Chong (University of Hawaiʻi at Mānoa) with Prof. Venkata Prashant Modekurthy (University of Nevada, Las Vegas) through the NSF REU Site in Smart Cities at UNLV (Award #2349616), summer and fall 2026.
 
 New to the project? Follow [docs/PROCEDURE.md](docs/PROCEDURE.md) (from a new account to experiments on the car), with [docs/HANDOFF.md](docs/HANDOFF.md) for the current state and priorities.
 
@@ -42,20 +42,22 @@ Crash rate at grip μ = 0.4, 100 paired episodes per cell, three training seeds.
 
 Further results (slip-model robustness, held-out tracks, the memory, probe-rate and cold-start tests) are in [docs/RESULTS_NOV2026.md](docs/RESULTS_NOV2026.md). Each table there links to its raw data in `results/retrain_nov2026/`.
 
-| Paper element | Data in `results/retrain_nov2026/` | Produced by |
+![Crash rate against grip for Oracle, adaptive φ and Blind, ideal sensors (left) and car sensors with the braking probe (right)](docs/figures/crash_vs_grip.png)
+
+| Result | Data in `results/retrain_nov2026/` | Produced by |
 |---|---|---|
-| §IV-A, no grip information without excitation | see RESULTS §4 | `tools/phi_diagnostic.py` |
-| §IV-A, standard RMA fails | `linear/`, `p2_friction_circle/`, `robustness_fc/` | `tools/retrain_all.sh`, `tools/remedies_suite.sh`, `tools/robustness_suite.sh` |
-| Table I and Fig. 1 (left), configuration Q | `probe/seed{0,1,2}/` | `tools/probe_suite.sh` |
-| Fig. 2, speed-limit frontier | `probe/seed0/cap_sweep_*`, `probe/seed*/speed_matched_measured/` | `tools/cap_sweep.sh`, `tools/speed_matched_test.py` |
-| Fig. 1 (right), configuration R | `real/seed{0,1,2}/` | `tools/real_suite.sh` |
-| Fig. 4, wheel-slip robustness | `real/robustness/slip_*`, `real/slipdr/` | `tools/real_robustness.sh`, `tools/slipdr_suite.sh` |
-| Fig. 3, grip R² by configuration | `*/e5/` of the runs above | `experiments/e5_signal.py` |
-| §V, memory and probe-rate tests | `real/amendment11/` | `tools/amendment11_suite.sh` |
-| §V, cold start | `real/amendment12/` | `tools/amendment12_suite.sh` |
-| Grip margin and retraining tests (not in the paper) | `real/amendment13/` | `tools/amendment13_suite.sh` |
+| No grip information without excitation | see RESULTS §4 | `tools/phi_diagnostic.py` |
+| Standard RMA fails | `linear/`, `p2_friction_circle/`, `robustness_fc/` | `tools/retrain_all.sh`, `tools/remedies_suite.sh`, `tools/robustness_suite.sh` |
+| Configuration Q (ideal sensors, speed probe); figure above, left | `probe/seed{0,1,2}/` | `tools/probe_suite.sh` |
+| Speed-limit frontier (`docs/figures/speed_limit_frontier.png`) | `probe/seed0/cap_sweep_*`, `probe/seed*/speed_matched_measured/` | `tools/cap_sweep.sh`, `tools/speed_matched_test.py` |
+| Configuration R (car sensors, braking probe); figure above, right | `real/seed{0,1,2}/` | `tools/real_suite.sh` |
+| Wheel-slip robustness (`docs/figures/slip_robustness.png`) | `real/robustness/slip_*`, `real/slipdr/` | `tools/real_robustness.sh`, `tools/slipdr_suite.sh` |
+| Grip R² by configuration (`docs/figures/grip_readability.png`) | `*/e5/` of the runs above | `experiments/e5_signal.py` |
+| Memory and probe-rate tests | `real/amendment11/` | `tools/amendment11_suite.sh` |
+| Cold start | `real/amendment12/` | `tools/amendment12_suite.sh` |
+| Grip margin and retraining tests | `real/amendment13/` | `tools/amendment13_suite.sh` |
 | Real-car probe test, simulated prediction | `real/probe_test_sim/` | `tools/real_car/simulate_probe_trials.py` |
-| §IV-E, July 2026 real-car pilot | trial logs on the lab machine | `analysis/real_car/tire_stats.py` |
+| July 2026 real-car pilot | trial logs on the lab machine | `analysis/real_car/tire_stats.py` |
 
 Every run directory contains `episodes.csv`, `summary.json` and `provenance.json` (git commit, library versions, SHA-256 of the checkpoints). Statistics come from `tools/stats.py`: Wilson intervals, episode bootstrap, exact McNemar tests on paired episodes, and Holm correction.
 
@@ -83,7 +85,7 @@ python experiments/e1_e2_calibration.py -n 100 --grips 0.4 \
 python tools/compare_runs.py /tmp/check results/retrain_nov2026/real/slipdr/seed0/nominal/e1_e2/run
 ```
 
-Evaluation is deterministic, so the second command should report all 300 episodes identical to the published run. Full instructions: [docs/REPRODUCE.md](docs/REPRODUCE.md) and [docs/RETRAINING.md](docs/RETRAINING.md). Figures: `python tools/make_figures.py`. Paper: `cd paper/latex && pdflatex main && bibtex main && pdflatex main && pdflatex main`.
+Evaluation is deterministic, so the second command should report all 300 episodes identical to the published run. Full instructions: [docs/REPRODUCE.md](docs/REPRODUCE.md) and [docs/RETRAINING.md](docs/RETRAINING.md). Figures: `python tools/make_figures.py` (writes `docs/figures/` from `results/` only).
 
 ## Trained models
 
@@ -96,8 +98,7 @@ RMA ([Kumar et al., RSS 2021](https://arxiv.org/abs/2107.04034)) in two phases. 
 ## Repository layout
 
 ```
-paper/                    LaTeX source and PDF, figures, BibTeX, longer text version
-results/retrain_nov2026/  raw results behind every number in the paper
+results/retrain_nov2026/  raw results behind every reported number
 runs/                     trained models (final.pt per run)
 src/f1tenth_research/     environment, tire models, randomization, sensor model, probe,
                           DAgger and phase-2 training, metrics, evaluation harness
@@ -105,7 +106,8 @@ src/rma_deploy_pkg/       ROS 2 node for the car (100 Hz, probe, safety shield)
 experiments/              evaluation scripts E0–E5
 tools/                    experiment suites, figures, statistics, real-car test tools
 configs/                  training and evaluation configs
-docs/                     results, pre-registration, sim-to-real notes, test plans, hand-off
+docs/                     procedure, hand-off, results, pre-registration, sim-to-real notes,
+                          test plans; result figures in docs/figures/
 checkpoints/final/        July 2026 checkpoint used in the real-car pilot
 analysis/, deploy/        real-car pilot analysis; scripts and install checklist for the car
 sim/                      one-command simulator (f1tenth_gym_ros, as in the labs) with the controller
@@ -114,15 +116,11 @@ docker/, tests/           container definition; test suite run by CI
 
 ## Earlier work
 
-The July 2026 pipeline is on the branch `archive/july-2026-pipeline`, and the full record before the November reorganization is on `archive/full-record-nov2026`. The July poster figures (for example, 44% of the oracle gap closed) came from a pipeline with an untrained encoder and other bugs, described in [docs/BUGS_AND_LESSONS.md](docs/BUGS_AND_LESSONS.md); they should not be cited. The repositories [`research_ws`](https://github.com/hawaii-nc/research_ws) and [`f1tenth-vader-deployment`](https://github.com/hawaii-nc/f1tenth-vader-deployment) are superseded by this one.
-
-## Citation
-
-See [CITATION.cff](CITATION.cff). References are in [paper/references.bib](paper/references.bib).
+Both are in this repository's history: the July 2026 pipeline at commit `9c3650d`, and the full record before the November reorganization at commit `0c2475a` (`git checkout <commit>` to look at either). The July poster figures (for example, 44% of the oracle gap closed) came from a pipeline with an untrained encoder and other bugs, described in [docs/BUGS_AND_LESSONS.md](docs/BUGS_AND_LESSONS.md); they should not be used. The repositories [`research_ws`](https://github.com/hawaii-nc/research_ws) and [`f1tenth-vader-deployment`](https://github.com/hawaii-nc/f1tenth-vader-deployment) are superseded by this one.
 
 ## Acknowledgments
 
-Thanks to Prof. Modekurthy for advising this work, to Ederic Oytas for help with the lab and the VADER car, and to the UNLV Smart Cities REU (NSF Award #2349616).
+Thanks to Prof. Modekurthy for advising the project, to Ederic Oytas for help with the lab and the VADER car, and to the UNLV Smart Cities REU (NSF Award #2349616).
 
 ## License
 

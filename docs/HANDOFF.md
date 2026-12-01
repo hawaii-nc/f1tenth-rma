@@ -8,11 +8,11 @@ The July 2026 pipeline had seven bugs (C16–C24 in [BUGS_AND_LESSONS.md](BUGS_A
 
 | | |
 |---|---|
-| Paper | `paper/latex/main.pdf` (4 pages, IEEE format) and `paper/workshop_draft.md` (longer text version). Figures: `python tools/make_figures.py` |
+| Figures | `docs/figures/`, rebuilt from `results/` by `python tools/make_figures.py` |
 | Pre-registration | Every experiment's prediction was committed before it ran ([PREREGISTRATION_NOV2026.md](PREREGISTRATION_NOV2026.md), amendments 1–13). Please keep doing this |
 | Models for the car | `runs/real_phase1_seedN/final.pt` (policy) with `runs/real_phase2_slipdr_seedN/final.pt` (φ), N = 0, 1 or 2; see [runs/README.md](../runs/README.md) and [SIM_TO_REAL.md](SIM_TO_REAL.md) |
 | Simulator | `./sim/start.sh` runs the car models in f1tenth_gym_ros, the simulator from the unlv-f1 labs, on any training track. See [SIMULATOR.md](SIMULATOR.md) |
-| Target venue | An IEEE IV 2027 workshop paper (advisor's recommendation, Oct 5). IV 2027 is June 15–18, 2027, in Perth; workshop papers are due Feb 1, 2027 ([call](https://ieee-iv.org/2027/contributions/call-for-workshop-and-tutorials-proposals/)). Workshops are announced after Dec 1, 2026 |
+| Timeline | Real-car results are wanted by mid-January 2027 |
 
 ## Getting started
 
@@ -26,16 +26,15 @@ The full step-by-step version, lined up with the unlv-f1 labs and the car setup,
 6. Then deploy the controller with `~/start_rma.sh` (or `ros2 launch rma_deploy_pkg veh_launch.py checkpoint:=... adaptation:=... probe:=1`). The node's defaults match the car models: 100 Hz, a −1.0 m/s braking probe, and the cautious start. It has not run on hardware in this form, so put the car on a stand first.
 7. Ask Prof. Modekurthy for lab-machine access and Ederic Oytas for time with the car.
 
-## Priorities before Feb 1, 2027
+## Priorities (real-car results by mid-January 2027)
 
 | # | Task | Reason |
 |---|---|---|
 | 1 | Stage 1 probe test on VADER ([REAL_CAR_PROBE_PLAN.md](REAL_CAR_PROBE_PLAN.md)) | Every probe result is from simulation; this checks the assumption the method rests on |
 | 2 | Check whether VADER's VESC publishes IMU data (`ros2 topic list`) | An IMU would measure the probe directly (simulated peak deceleration 9.5 / 7.2 / 4.2 m/s² at grip 1.0 / 0.7 / 0.4) |
 | 3 | Re-center the slip randomization on what Stage 1 measures and retrain φ (`tools/slipdr_suite.sh`, about 1.5 h per seed on 4 cores) | φ works best when the training slip model matches the car |
-| 4 | Closed-loop trials on the car: π with φ and the probe against the non-adaptive policy, on the July tire wraps | This is the real-car result the paper is missing |
+| 4 | Closed-loop trials on the car: π with φ and the probe against the non-adaptive policy, on the July tire wraps | This is the real-car result the project is missing |
 | 5 | The remaining gap at μ = 0.4 | See below |
-| 6 | Choose the workshop; advisor review of the draft | |
 
 On item 5: with the cautious start, φ crashes in 22% of episodes at μ = 0.4 against 4% for the oracle (pooled over seeds). A small pessimistic margin on φ's grip estimate brings this to 7%, at a cost of 0.03–0.11 m/s at full grip; its registered cost criterion failed narrowly, and it has not yet been compared with a fixed speed limit at equal speed (RESULTS §11). Longer memory, faster probing and retraining with the cautious start did not help (§9, §12). The next steps are that equal-speed comparison and a check of the margin under the other slip models.
 
@@ -46,12 +45,11 @@ Ask Nathan for these.
 | Item | Location | Use |
 |---|---|---|
 | July lab training code | Lab training machine, `/research_ws/src/f1tenth_research/` | Comparing against the rebuilt parts listed in [RECONSTRUCTION.md](RECONSTRUCTION.md) |
-| Raw E0–E5 results from July | Lab training machine | The reported numbers in the July RESULTS page (branch `archive/full-record-nov2026`) |
+| Raw E0–E5 results from July | Lab training machine | The reported numbers in the July RESULTS page (commit `0c2475a` in this repository's history) |
 | 100-step φ checkpoint | Lab training machine | E3 window ablation |
 | On-car logs (`rma_data_*.csv`, `rma_trial_log_*.csv`) | VADER home directory | Re-deriving the real-car table with `analysis/real_car/tire_stats.py` |
 | Poster (PDF and slides) | Nathan's Google Drive | Figures and wording |
-| IEEE-format draft sent to the advisor on Sep 20, 2026 | Nathan's email | Earlier version of the paper |
-| Full methodology notes and reward history | Nathan's Google Drive | Condensed in [EXPERIMENTS.md](EXPERIMENTS.md); the reward history is on `archive/full-record-nov2026` |
+| Full methodology notes and reward history | Nathan's Google Drive | Condensed in [EXPERIMENTS.md](EXPERIMENTS.md); the reward history is at commit `0c2475a` |
 
 ## Constraints
 
@@ -81,4 +79,4 @@ Ask Nathan for these.
 
 ## If you have one week
 
-Run Stage 1 on the car and analyze it with `tools/real_car/analyze_probe_trials.py`, then compare with the simulated prediction in `results/retrain_nov2026/real/probe_test_sim/analysis.md`. Whichever way it comes out, the result decides the next step and belongs in the paper.
+Run Stage 1 on the car and analyze it with `tools/real_car/analyze_probe_trials.py`, then compare with the simulated prediction in `results/retrain_nov2026/real/probe_test_sim/analysis.md`. Whichever way it comes out, the result decides the next step; add it to RESULTS_NOV2026.md either way.

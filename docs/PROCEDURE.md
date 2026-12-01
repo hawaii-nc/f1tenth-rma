@@ -8,7 +8,7 @@ Each step says how it was checked. The last full pass was on December 1, 2026, f
 
 | Who | For what |
 |---|---|
-| Prof. Prashant Modekurthy | Advisor: research direction, experiments to run, the paper |
+| Prof. Prashant Modekurthy | Advisor: research direction and the experiments to run |
 | Ederic Oytas | Lab and cars: lab-computer accounts, user accounts on the cars, software installs on the cars, car Wi-Fi |
 | Kyle Rainey, Enrique Duran Del Cid | Running the experiments on the car |
 | Nathan Chong | Wrote the code; happy to go over it |
@@ -124,7 +124,7 @@ tmux new -s slipdr 'bash tools/slipdr_suite.sh 2>&1 | tee runs/slipdr.log'   # r
 
 *Checked (Dec 1, 2026):* the smoke run went through every stage, from pre-flight tests through Phase 1, Phase 2, the experiments and the tire-robustness runs. It took about 30 minutes on 4 cores shared with other jobs; its output goes to `runs/quick_*` and `results/quick/`, both ignored by git.
 
-Before a long run, do the checks at the end of [RETRAINING.md](RETRAINING.md). Before running an experiment, write its prediction and pass/fail threshold into [PREREGISTRATION_NOV2026.md](PREREGISTRATION_NOV2026.md) and commit it. Every experiment so far was registered this way, and the paper relies on it.
+Before a long run, do the checks at the end of [RETRAINING.md](RETRAINING.md). Before running an experiment, write its prediction and pass/fail threshold into [PREREGISTRATION_NOV2026.md](PREREGISTRATION_NOV2026.md) and commit it. Every experiment so far was registered this way, and the results rely on it.
 
 ## 7. On the car
 
@@ -193,13 +193,13 @@ Copy the logs back with `scp '<user>@vader:~/rma_*.csv' ~/vader_logs/`. Analyse 
 
 From his emails (Oct 5, Oct 31 and Nov 24, 2026):
 
-1. **A workshop paper with more experimental results.** The target is an IEEE IV 2027 workshop; papers are due February 2027 ([HANDOFF.md](HANDOFF.md)). The real-car result is what the paper is missing: Stage 1, then controller trials (sections 7.4–7.5).
+1. **More experimental results, above all on the real car.** Stage 1, then controller trials (sections 7.4–7.5). The timeline is in [HANDOFF.md](HANDOFF.md).
 2. **Train with the corrected scripts.** Done in November 2026: everything in `runs/` comes from the fixed pipeline ([RETRAINING.md](RETRAINING.md)).
 3. **Look into better tire models.** The friction-circle tire is implemented and used. A Pacejka-type tire (for example from Gym-Khana) is the next option ([SIM_FIDELITY.md](SIM_FIDELITY.md)).
-4. **If the simulated tires are not representative,** learning on the fly on the real car to avoid losing grip could be a full-paper contribution. Stage 1 is the first measurement that decides this.
+4. **If the simulated tires are not representative,** learning on the fly on the real car to avoid losing grip could be a contribution of its own. Stage 1 is the first measurement that decides this.
 5. **Kyle and Enrique run the code on the car.** This document and a walkthrough with Nathan are the way in.
 
-The ordered task list is in [HANDOFF.md](HANDOFF.md), "Priorities before Feb 1, 2027".
+The ordered task list is in [HANDOFF.md](HANDOFF.md), "Priorities".
 
 ## Appendix: software on VADER (July 5, 2026)
 

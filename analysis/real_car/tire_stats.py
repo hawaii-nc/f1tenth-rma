@@ -19,7 +19,7 @@ Per trial, over samples with |v| > --min-speed:
 Then each condition is compared with the control by two-sided Mann–Whitney U.
 All comparisons (every condition × every metric) are one family, so the script
 also reports Holm-adjusted p-values (p_holm) over that whole family. Quote
-p_holm in the paper, and report every comparison, not just the strongest pair.
+p_holm when reporting, and report every comparison, not just the strongest pair.
 Effect sizes: rel_diff = (condition mean − control mean) / control mean, and
 the rank-biserial correlation r_rb = 1 − 2U / (n_control · n_condition).
 

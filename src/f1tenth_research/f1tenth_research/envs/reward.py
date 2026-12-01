@@ -2,9 +2,9 @@
 F1Tenth Reward Function for RMA Training
 ==========================================
 
-Two variants for Paper 1 / Paper 2 comparison:
+Two variants:
 
-Baseline RMA (Paper 1):
+Baseline RMA:
     R = 5.0*progress
       - 0.05*smoothness
       + 0.01*alive
@@ -13,7 +13,7 @@ Baseline RMA (Paper 1):
       - 0.1*close_wall
       - weight_speed_limit * max(0, v - safe_speed)   [curvature-aware]
 
-Physics-Limit-Aware RMA (Paper 2, use_wall_proximity=true):
+Physics-limit-aware RMA (use_wall_proximity=true):
     R = above + (-0.2*wall_proximity)
 
 Key design principles:
@@ -255,7 +255,7 @@ class RewardComputer:
         return progress_m
 
     def compute_wall_proximity_penalty(self, lidar_obs: np.ndarray) -> float:
-        """LiDAR-based wall proximity penalty (Paper 2 term)."""
+        """LiDAR-based wall proximity penalty (physics-limit-aware variant only)."""
         if lidar_obs is None or len(lidar_obs) == 0:
             return 0.0
         min_dist = float(np.min(lidar_obs))
@@ -298,7 +298,7 @@ class RewardComputer:
             -self.config['weight_collision'] if collision else 0.0
         )
 
-        # ── Wall proximity (Paper 2) ─────────────────────────────────────────
+        # ── Wall proximity (physics-limit-aware variant) ─────────────────────
         wall = 0.0
         if (
             self.config.get('use_wall_proximity', False)

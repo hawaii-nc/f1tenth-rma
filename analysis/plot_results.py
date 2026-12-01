@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Make the paper figures from experiment output folders.
+Make figures from experiment output folders.
 
 Looks for the newest run of each experiment under a results root
 (results/<exp>/<timestamp>/) and writes PNG + PDF figures to --out:

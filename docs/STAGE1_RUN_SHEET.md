@@ -64,5 +64,5 @@ Simulated prediction to compare against (`results/retrain_nov2026/real/probe_tes
 ## 5. Afterwards
 
 - Keep the raw CSV and the notes (the CSV is not committed; archive it with the July logs).
-- Add the report and the section-2 answers to RESULTS and the paper, **whichever way it comes out**.
+- Add the report and the section-2 answers to RESULTS_NOV2026.md, **whichever way it comes out**.
 - Tell Nathan / Prof. Modekurthy the outcome before starting Stage 2.

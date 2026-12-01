@@ -1,6 +1,6 @@
 # Reproducing the work
 
-This page covers the paper's pipeline (November 2026). The July 2026 recipe (PPO + IL with `configs/final_phase1_v42.yaml`, the `checkpoints/final/` models) is on the branch `archive/july-2026-pipeline`; its numbers are superseded (BUGS_AND_LESSONS.md).
+This page covers the current pipeline (November 2026). The July 2026 recipe (PPO + IL with `configs/final_phase1_v42.yaml`, the `checkpoints/final/` models) is at commit `9c3650d` in this repository's history; its numbers are superseded (BUGS_AND_LESSONS.md).
 
 ## 0. Environment
 
@@ -50,9 +50,9 @@ Expected: crash counts Oracle 2, φ 41, Blind 86 of 100, and all 300 episodes id
 
 Each suite trains what it needs if the checkpoint is missing, then evaluates; all are resumable. Run them in tmux. With the committed `runs/` they skip training and only evaluate.
 
-| Paper configuration | Script | Trains | Time on 4 cores |
+| Configuration | Script | Trains | Time on 4 cores |
 |---|---|---|---|
-| Original, P1, P2 (§IV-A) | `tools/retrain_all.sh`, `tools/remedies_suite.sh`, `tools/robustness_suite.sh` | base policy (DAgger) and φ, linear and friction-circle tires | DAgger ~30 min, φ 2–3 h, experiments ~3 h |
+| Original, P1, P2 | `tools/retrain_all.sh`, `tools/remedies_suite.sh`, `tools/robustness_suite.sh` | base policy (DAgger) and φ, linear and friction-circle tires | DAgger ~30 min, φ 2–3 h, experiments ~3 h |
 | Q: ideal sensors + probe | `tools/probe_suite.sh`, `tools/cap_sweep.sh`, `tools/speed_matched_seeds.sh` | φ_Q, seeds 0–2 | |
 | R: car sensors, braking probe, racing expert | `tools/real_suite.sh`, `tools/real_robustness.sh` | base policy and φ_R, seeds 0–2 | |
 | R with slip randomization (deployable) | `tools/slipdr_suite.sh` | φ_DR, seeds 0–2 | ~1.5 h per seed |
@@ -61,14 +61,13 @@ Each suite trains what it needs if the checkpoint is missing, then evaluates; al
 
 `QUICK=1 bash tools/retrain_all.sh` is a smoke run of every stage (about 30 minutes on 4 cores). Details and the checks to do before a long run: [RETRAINING.md](RETRAINING.md). Configs: `configs/real_*.yaml` (R), `configs/retrain_*.yaml` (original, P1, P2, Q).
 
-## 4. Evaluate, figures, paper
+## 4. Evaluate and make figures
 
 ```bash
 python experiments/e1_e2_calibration.py -n 100 --phase1 <policy> --phase2 <phi> --config <config> --tire-model friction_circle
 python experiments/e5_signal.py -n 200 ...        # grip R² of φ's estimate
 python tools/stats.py <run dir> --out stats.md    # Wilson CIs, bootstrap, exact McNemar, Holm
-python tools/make_figures.py                      # paper/figures/ from results/ only
-cd paper/latex && pdflatex main && bibtex main && pdflatex main && pdflatex main
+python tools/make_figures.py                      # docs/figures/ from results/ only
 ```
 
 Every experiment script takes `--phase1`, `--phase2`, `--config`, `-n`, `--tracks`, `--seed`, `--out`, `--tire-model`. Protocol: [EXPERIMENTS.md](EXPERIMENTS.md). Write the prediction into [PREREGISTRATION_NOV2026.md](PREREGISTRATION_NOV2026.md) and commit it before running anything new.

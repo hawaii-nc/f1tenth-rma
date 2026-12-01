@@ -67,4 +67,4 @@ The node already does what earlier versions of this plan listed as to-do: it run
 
 ## What not to claim from Stage 1
 
-Stage 1 shows that the *signal* exists on the real car, not that the learned controller works there. The paper should report it as such.
+Stage 1 shows that the *signal* exists on the real car, not that the learned controller works there. Report it as such.

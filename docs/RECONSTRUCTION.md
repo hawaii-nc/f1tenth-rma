@@ -4,7 +4,7 @@ The final training code ran in the lab training container and was never pushed. 
 
 1. **The checkpoints themselves.** Every `.pt` file embeds its full training config (`tools/inspect_checkpoint.py`). That gives exact hyperparameters, tracks, observation settings and network shapes.
 2. **The on-car deployment code** (`f1tenth-vader-deployment`, July 28), which pins down the deployed observation pipeline exactly.
-3. **The project documents** (project record, IEEE draft, Paper 2 methodology, slides, poster).
+3. **The project documents** (project record, July write-up, safety-evaluation methodology, slides, poster).
 
 ## Inventory
 
@@ -18,7 +18,7 @@ The final training code ran in the lab training container and was never pushed. 
 | LiDAR noise (`lidar_noise_std`) and dropout (`lidar_dropout_prob`) | Rebuilt | Medium | Gaussian noise in *normalised* units; dropped beams read max range. The units of the original are unknown |
 | `drift_spawn_prob` | Rebuilt | **Low** | Implemented as a ±0.35 rad spawn-heading perturbation. The original semantics are unknown |
 | Mid-episode disturbance (`disturbance_friction_scale`, timing window) | Rebuilt **and fixed** | Medium | One drop per episode that really reaches the simulator (C1/C2) |
-| Centerline-error reward term (`weight_centerline_error`) | Rebuilt | Medium | Named in the final config and the IEEE draft (§III-F) but absent from the June code |
+| Centerline-error reward term (`weight_centerline_error`) | Rebuilt | Medium | Named in the final config and the July write-up but absent from the June code |
 | Track-reweighting curriculum (`track_reweight_interval`, `reweight_eval_episodes`, `track_weight_floor`) | **Not rebuilt** | n/a | The env exposes `set_track_weights()`; the training-loop logic is not written |
 | Phase 2 auxiliary loss (`aux_loss_weight`, `aux_param_weights`) | Rebuilt | **Low** | A linear head ẑ → e with per-parameter weights (grip 3×). The real crashtol checkpoint has no aux-head weights, so the original may differ |
 | "crashtol" Phase 2 data collection | **Unknown** | n/a | The name suggests episodes are kept after a crash. Ask before relying on it |
@@ -35,7 +35,7 @@ If you have access to the lab machine, copy these out and diff them against this
 - `/research_ws/src/f1tenth_research/f1tenth_research/` (the final training package)
 - the Phase 2 crashtol collection script, and the 100-step φ checkpoint
 - `/research_ws/maps/` (tight maps, centerlines, `racelines/`)
-- E0–E5 result directories, which back the *reported* numbers in the July docs/RESULTS.md (branch `archive/full-record-nov2026`)
+- E0–E5 result directories, which back the *reported* numbers in the July docs/RESULTS.md (commit `0c2475a` in this repository's history)
 - on-car logs `~/rma_data_*.csv` and `~/rma_trial_log_*.csv` from VADER
 
 Where the originals differ from the reconstruction, prefer the original *unless* the difference is one of the bugs C1–C15 in [BUGS_AND_LESSONS.md](BUGS_AND_LESSONS.md).

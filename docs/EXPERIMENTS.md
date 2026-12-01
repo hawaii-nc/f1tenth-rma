@@ -1,6 +1,6 @@
 # Experiment protocol (E0–E5)
 
-Condensed from the Paper 2 Safety Evaluation Methodology (July 2026). Scripts are in `experiments/`, and they share `src/f1tenth_research/f1tenth_research/eval/harness.py`.
+Condensed from the July 2026 safety-evaluation methodology notes. Scripts are in `experiments/`, and they share `src/f1tenth_research/f1tenth_research/eval/harness.py`.
 
 **Claim under test:** the policy perceives a safety-relevant change (a grip drop) and responds by holding its *margin* roughly constant rather than its *speed*.
 
