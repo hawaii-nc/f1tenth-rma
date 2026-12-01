@@ -14,6 +14,22 @@ A brief active probe fixes this. A 0.1 s speed pulse on straights asks the tires
 
 All results are from simulation. The real-car test of the probe has not been run yet; the protocol is in [docs/REAL_CAR_PROBE_PLAN.md](docs/REAL_CAR_PROBE_PLAN.md). Every hypothesis and threshold was registered before its runs in [docs/PREREGISTRATION_NOV2026.md](docs/PREREGISTRATION_NOV2026.md), and failed checks are reported alongside the ones that passed.
 
+## Simulator
+
+The trained controller runs in the F1TENTH simulator used in the unlv-f1 labs (f1tenth_gym_ros), through the same ROS 2 node that runs on the car. With Docker installed:
+
+```bash
+./sim/start.sh                       # then open http://localhost:8080/vnc.html
+./sim/start.sh track:=gbr_tight      # any of the training tracks in maps/
+```
+
+| | |
+|---|---|
+| ![ESP](docs/images/sim_esp.png) | ![GBR](docs/images/sim_gbr.png) |
+| ![MCO](docs/images/sim_mco.png) | ![Silverstone](docs/images/sim_silverstone.png) |
+
+Setup, the two-terminal lab workflow, and what the simulator does and does not test: [docs/SIMULATOR.md](docs/SIMULATOR.md).
+
 ## Results
 
 Crash rate at grip μ = 0.4, 100 paired episodes per cell, three training seeds. "Matched Blind" is the non-adaptive policy with a speed limit set so that its measured speed equals the adaptive controller's.
@@ -54,7 +70,7 @@ python tools/prepare_tracks.py        # builds the 13 scaled tracks
 python -m pytest -q tests             # 83 tests
 ```
 
-A Docker image matching the car's Python 3.8 environment is in `docker/Dockerfile`. The tests run without the simulator using `tests/fake_sim.py`, which is how CI runs them.
+A Docker image matching the car's Python 3.8 environment is in `docker/Dockerfile`; the simulator setup in `sim/` builds on the lab's f1tenth_gym_ros image. The tests run without the simulator using `tests/fake_sim.py`, which is how CI runs them.
 
 ## Training and evaluation
 
@@ -71,7 +87,7 @@ Evaluation is deterministic, so the second command should report all 300 episode
 
 ## Trained models
 
-All checkpoints the results cite are in `runs/` ([runs/README.md](runs/README.md) describes each one). For the car, use `runs/real_phase1_seedN/final.pt` (base policy) with `runs/real_phase2_slipdr_seedN/final.pt` (adaptation module), N = 0, 1 or 2. The ROS 2 node in `src/rma_deploy_pkg/` runs them at 100 Hz with the braking probe; see [docs/SIM_TO_REAL.md](docs/SIM_TO_REAL.md) and `deploy/`.
+All checkpoints the results cite are in `runs/` ([runs/README.md](runs/README.md) describes each one). For the car, use `runs/real_phase1_seedN/final.pt` (base policy) with `runs/real_phase2_slipdr_seedN/final.pt` (adaptation module), N = 0, 1 or 2. The ROS 2 node in `src/rma_deploy_pkg/` runs them at 100 Hz with the braking probe; see [docs/SIM_TO_REAL.md](docs/SIM_TO_REAL.md) and `deploy/`. To watch the node drive before using the car, run it in the simulator ([docs/SIMULATOR.md](docs/SIMULATOR.md)).
 
 ## Method
 
@@ -92,6 +108,7 @@ configs/                  training and evaluation configs
 docs/                     results, pre-registration, sim-to-real notes, test plans, hand-off
 checkpoints/final/        July 2026 checkpoint used in the real-car pilot
 analysis/, deploy/        real-car pilot analysis; scripts and install checklist for the car
+sim/                      one-command simulator (f1tenth_gym_ros, as in the labs) with the controller
 docker/, tests/           container definition; test suite run by CI
 ```
 

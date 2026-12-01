@@ -1,6 +1,6 @@
 # Hand-off notes
 
-These notes are for the student continuing the experiments. Last updated November 20, 2026.
+These notes are for the student continuing the experiments. Last updated December 1, 2026.
 
 ## Current state
 
@@ -11,6 +11,7 @@ The July 2026 pipeline had seven bugs (C16–C24 in [BUGS_AND_LESSONS.md](BUGS_A
 | Paper | `paper/latex/main.pdf` (4 pages, IEEE format) and `paper/workshop_draft.md` (longer text version). Figures: `python tools/make_figures.py` |
 | Pre-registration | Every experiment's prediction was committed before it ran ([PREREGISTRATION_NOV2026.md](PREREGISTRATION_NOV2026.md), amendments 1–13). Please keep doing this |
 | Models for the car | `runs/real_phase1_seedN/final.pt` (policy) with `runs/real_phase2_slipdr_seedN/final.pt` (φ), N = 0, 1 or 2; see [runs/README.md](../runs/README.md) and [SIM_TO_REAL.md](SIM_TO_REAL.md) |
+| Simulator | `./sim/start.sh` runs the car models in f1tenth_gym_ros, the simulator from the unlv-f1 labs, on any training track. See [SIMULATOR.md](SIMULATOR.md) |
 | Target venue | An IEEE IV 2027 workshop paper (advisor's recommendation, Oct 5). IV 2027 is June 15–18, 2027, in Perth; workshop papers are due Feb 1, 2027 ([call](https://ieee-iv.org/2027/contributions/call-for-workshop-and-tutorials-proposals/)). Workshops are announced after Dec 1, 2026 |
 
 ## Getting started
@@ -18,9 +19,10 @@ The July 2026 pipeline had seven bugs (C16–C24 in [BUGS_AND_LESSONS.md](BUGS_A
 1. Read the summary of [RESULTS_NOV2026.md](RESULTS_NOV2026.md), then [SIM_TO_REAL.md](SIM_TO_REAL.md) and [REAL_CAR_PROBE_PLAN.md](REAL_CAR_PROBE_PLAN.md).
 2. Install and run the tests: `pip install -r requirements-dev.txt && pytest -q tests`. There are 83 tests; one is skipped if f1tenth_gym is not on the path.
 3. Set up the simulator as described in [REPRODUCE.md](REPRODUCE.md) (f1tenth_gym at commit 4fdb9c7, then `python tools/prepare_tracks.py`). Section 2 of that page reruns one published result as a check.
-4. Run Stage 1 of the real-car plan, using [STAGE1_RUN_SHEET.md](STAGE1_RUN_SHEET.md) in the lab. It needs no learned policy and one session, and it answers the main open question: does the real car's wheel response to a braking pulse reveal grip, as the simulator assumes?
-5. Then deploy the controller with `~/start_rma.sh` (or `ros2 launch rma_deploy_pkg veh_launch.py checkpoint:=... adaptation:=... probe:=1`). The node's defaults match the car models: 100 Hz, a −1.0 m/s braking probe, and the cautious start. It has not run on hardware in this form, so put the car on a stand first.
-6. Ask Prof. Modekurthy for lab-machine access and Ederic Oytas for time with the car.
+4. Watch the controller drive in the simulator: `./sim/start.sh`, then http://localhost:8080/vnc.html ([SIMULATOR.md](SIMULATOR.md)). It is the lab's f1tenth_gym_ros setup, so if you have done Lab 1 it reuses what you built there.
+5. Run Stage 1 of the real-car plan, using [STAGE1_RUN_SHEET.md](STAGE1_RUN_SHEET.md) in the lab. It needs no learned policy and one session, and it answers the main open question: does the real car's wheel response to a braking pulse reveal grip, as the simulator assumes?
+6. Then deploy the controller with `~/start_rma.sh` (or `ros2 launch rma_deploy_pkg veh_launch.py checkpoint:=... adaptation:=... probe:=1`). The node's defaults match the car models: 100 Hz, a −1.0 m/s braking probe, and the cautious start. It has not run on hardware in this form, so put the car on a stand first.
+7. Ask Prof. Modekurthy for lab-machine access and Ederic Oytas for time with the car.
 
 ## Priorities before Feb 1, 2027
 
