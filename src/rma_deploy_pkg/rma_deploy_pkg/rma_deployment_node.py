@@ -374,7 +374,8 @@ def main():
         pass
     finally:
         node.destroy_node()
-        rclpy.shutdown()
+        if rclpy.ok():   # Jazzy's signal handler may already have shut the context down
+            rclpy.shutdown()
 
 
 if __name__ == '__main__':

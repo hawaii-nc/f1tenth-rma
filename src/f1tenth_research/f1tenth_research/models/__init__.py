@@ -16,12 +16,13 @@ Implements three networks matching Zhang et al. (2025) Section III-C:
    - NOTE: Shares factor-encoding layer with value function (per Zhang)
 
 3. Adaptation Module φ(history) → ẑt
-   - Input: last k state-action pairs (~0.2s history, scaled to control freq)
+   - Input: last k state-action pairs (k is stored in the checkpoint; the
+     November models use k = 50, i.e. 0.5 s at 100 Hz)
    - Architecture: 1D CNN (channels/kernel/stride as per Zhang)
    - Output: estimated 8D intrinsics ẑt
 
-All modules are PyTorch nn.Module subclasses for seamless integration with
-PPO trainer and supervised learning.
+All three are plain nn.Modules, used by both the PPO/DAgger trainer and the
+supervised phase-2 training.
 """
 
 import torch

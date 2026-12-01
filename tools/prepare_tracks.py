@@ -119,7 +119,10 @@ def main():
     if db is None:
         tmp = tempfile.mkdtemp()
         db = Path(tmp) / 'f1tenth_racetracks'
-        subprocess.run(['git', 'clone', '--depth', '1', RACETRACKS_URL, str(db)], check=True)
+        if subprocess.run(['git', 'clone', '--depth', '1', RACETRACKS_URL, str(db)]).returncode != 0:
+            shutil.rmtree(tmp, ignore_errors=True)
+            raise SystemExit(f'Could not clone {RACETRACKS_URL}; only the four tracks in maps/ were built. '
+                             'Pass --racetracks with a local copy to build the other ten.')
     try:
         for name, folder in RACETRACK_DB.items():
             src = db / folder
