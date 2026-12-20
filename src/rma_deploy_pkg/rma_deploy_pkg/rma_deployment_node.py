@@ -21,8 +21,8 @@ July 2026 hardware trials, consumed by analysis/real_car/tire_stats.py.
 
 Changes vs. the July 28 on-car version (behaviour at defaults is unchanged):
   * checkpoints load with weights_only=True and are sized from their weights
-  * --adaptation '' (what veh_launch.py passes by default) means "none"
-    instead of crashing on torch.load('')
+  * --adaptation '' or 'none' runs the base policy alone (it used to crash
+    on torch.load(''))
   * history window inferred from the φ checkpoint (was a CLI default of 10,
     which cannot load the 50-step φ)
   * log path, steering limit and footprint margin are CLI arguments
@@ -350,7 +350,7 @@ def main():
     rclpy.init()
     node = RMADeploymentNode(
         actor_critic_checkpoint=args.actor_critic,
-        adaptation_checkpoint=args.adaptation or None,
+        adaptation_checkpoint=None if args.adaptation in ('', 'none') else args.adaptation,
         control_freq=args.control_freq,
         odom_topic=args.odom_topic,
         scan_topic=args.scan_topic,
