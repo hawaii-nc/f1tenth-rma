@@ -24,6 +24,8 @@ Not shown: any result on the real car with the probe. The deployable models and 
 
 ## Summary
 
+*This table and the paragraph after it are the state before the probe (up to amendment 5). Claim 4 below, that a speed cap is as safe as φ, was overturned by the probe results in section 4; the summary at the top of this page is current.*
+
 | Configuration | φ crash at μ = 0.4 (Blind / Oracle) | ρ gap closed at μ = 0.4 | Variance ratio Blind/φ | φ speed μ = 1.0 → 0.4 (Oracle 1.98 → 1.19) | φ grip R² (E5) | G1 / H2 / H3 |
 |---|---|---|---|---|---|---|
 | **Original** (linear tire, φ on oracle data) | 0.39 (0.32 / 0.00) | **−16%** [−24, −7] | 0.83× | 2.13 → 2.11 | −0.02 | FAIL / FAIL / FAIL |
@@ -320,7 +322,7 @@ Claims 1–3 above stand. Claim 4 (the limitation) is resolved in simulation: **
 5. Passive proprioceptive grip estimation is not possible in this simulator below the limit (leakage-free R² ≈ 0 for three tire models). Apparent grip estimation in RMA-style training can be action leakage; a random-belief rollout is a simple test for it.
 6. A brief speed pulse on straights makes grip observable (R² 0.89–0.93). φ_Q then drives within 0.11 m/s of the Oracle at every grip, beats a speed-matched fixed limit at μ = 0.4 (0.02–0.08 vs 0.33–0.47 crashes), and no fixed limit matches it on both speed and safety. Turning the probe off removes the adaptation.
 
-**Caveats.** The probe changes the method: the car spends some driving on measurement. φ sees the true vehicle speed; on the car, wheel speed rises during wheelspin, so the signal must come from the IMU or wheel-vs-IMU slip. The real-car node runs at 50 Hz while training is at 100 Hz (bug C23). See docs/REAL_CAR_PROBE_PLAN.md.
+**Caveats.** The probe changes the method: the car spends some driving on measurement. φ sees the true vehicle speed; on the car, wheel speed rises during wheelspin, so the signal must come from the IMU or wheel-vs-IMU slip. At the time, the real-car node ran at 50 Hz while training was at 100 Hz (bug C23); it has since been changed to run at 100 Hz by default. See docs/REAL_CAR_PROBE_PLAN.md.
 
 ## 6. Sim-to-real configuration R: realistic car sensors, braking probe, racing expert (amendments 8, 8b)
 

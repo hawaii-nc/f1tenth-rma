@@ -87,7 +87,7 @@ This is the most important check before any new experiment: same code, checkpoin
 ```bash
 cd ~/f1tenth-rma
 # route A
-pip install -r requirements-dev.txt numba "gym==0.26.2" pillow pyglet
+pip install -r requirements-dev.txt -c constraints.txt numba "gym==0.26.2" pillow pyglet
 git clone https://github.com/f1tenth/f1tenth_gym.git ../f1tenth_gym && git -C ../f1tenth_gym checkout 4fdb9c7
 export PYTHONPATH=$PWD/../f1tenth_gym/gym:$PWD/src/f1tenth_research OMP_NUM_THREADS=1
 python -m pytest -q tests                  # 83 passed, none skipped
@@ -108,10 +108,10 @@ The published-cell check takes about 10 minutes on one core.
 
 | Route | Tests | Published cell (crashes of 100, μ = 0.4) | Episodes |
 |---|---|---|---|
-| A: Python 3.13, numpy 2.5, torch 2.15 | 83 passed, none skipped | Blind 86, Oracle 2, φ 41: same as published | 300 of 300 identical in every column |
+| A: Python 3.13, versions pinned by `constraints.txt` | 83 passed, none skipped | Blind 86, Oracle 2, φ 41: same as published | 300 of 300 identical in every column |
 | B: Docker, Python 3.8, numpy 1.22, torch 2.1 | 83 passed | Blind 86, Oracle 2, φ 41: same as published | 300 of 300 with the same outcome and length; 242 identical in every column (the rest differ only in the last digits of floating-point columns) |
 
-Use route A when you need bit-for-bit agreement with `results/`. Route B gives the same results and matches the car's Python. Route B needed two fixes to `docker/Dockerfile` (December 2026): before them, the simulator was not importable inside the image and pytest ran ROS's old copy.
+Use route A when you need bit-for-bit agreement with `results/`; it needs the exact versions in `constraints.txt` (with newer torch or numpy, a few episodes end differently). Route B gives the same results and matches the car's Python. Route B needed two fixes to `docker/Dockerfile` (December 2026): before them, the simulator was not importable inside the image and pytest ran ROS's old copy.
 
 ## 6. Train (only when you change something)
 

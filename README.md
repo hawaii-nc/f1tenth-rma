@@ -14,6 +14,23 @@ A brief active probe fixes this. A 0.1 s speed pulse on straights asks the tires
 
 All results are from simulation. The real-car test of the probe has not been run yet; the protocol is in [docs/REAL_CAR_PROBE_PLAN.md](docs/REAL_CAR_PROBE_PLAN.md). Hypotheses and pass/fail thresholds were written into [docs/PREREGISTRATION_NOV2026.md](docs/PREREGISTRATION_NOV2026.md) before the runs they cover; the few analyses added after seeing data are labelled there as post hoc. Failed checks are reported alongside the ones that passed.
 
+## Terms
+
+| Term | Meaning |
+|---|---|
+| π | The driving policy: 108 LiDAR ranges and 5 motion signals in, steering and speed out |
+| z | What the policy is told about the physics: grip, mass, inertia, steering and drive scale, and steering and drive delay, encoded as 8 numbers |
+| φ | The adaptation module: estimates z from the last 0.5 s of observations and actions, so the car never needs the true values |
+| Oracle | π given the true z. Only possible in simulation; the upper bound |
+| Blind | π given nominal z (full grip) all the time: no adaptation |
+| Matched Blind | Blind with a speed limit set so its measured speed equals φ's at full grip; tests "is φ better than just driving slower?" |
+| μ | Tire grip (friction coefficient): 1.0 is bare rubber on concrete, 0.4 is slippery |
+| Probe | A 0.1 s speed pulse on straights (+2 m/s in Q, −1 m/s braking in R) that pushes the tires toward their limit so grip shows in the motion |
+| Q, R | The two probe configurations: Q has ideal sensors, R has the car's actual sensing and a braking probe |
+| DR, φ_DR | Domain randomization; φ_DR is φ trained over randomized wheel-slip models (the model for the car) |
+| Cautious start | Act as if grip is low until the first probe has been seen |
+| Amendment | A dated addition to the pre-registration, committed before the experiment it covers |
+
 ## Simulator
 
 The trained controller runs in the F1TENTH simulator used in the unlv-f1 labs (f1tenth_gym_ros), through the same ROS 2 node that runs on the car. With Docker installed:
@@ -64,7 +81,7 @@ Every run directory contains `episodes.csv`, `summary.json` and `provenance.json
 ## Requirements
 
 ```bash
-pip install -r requirements-dev.txt numba "gym==0.26.2" pillow pyglet
+pip install -r requirements-dev.txt -c constraints.txt numba "gym==0.26.2" pillow pyglet
 git clone https://github.com/f1tenth/f1tenth_gym.git ../f1tenth_gym
 git -C ../f1tenth_gym checkout 4fdb9c7
 export PYTHONPATH=$PWD/../f1tenth_gym/gym:$PWD/src/f1tenth_research
@@ -85,7 +102,7 @@ python experiments/e1_e2_calibration.py -n 100 --grips 0.4 \
 python tools/compare_runs.py /tmp/check results/retrain_nov2026/real/slipdr/seed0/nominal/e1_e2/run
 ```
 
-Evaluation is deterministic, so the second command should report all 300 episodes identical to the published run. Full instructions: [docs/REPRODUCE.md](docs/REPRODUCE.md) and [docs/RETRAINING.md](docs/RETRAINING.md). Figures: `python tools/make_figures.py` (writes `docs/figures/` from `results/` only).
+Evaluation is deterministic, so with the versions in `constraints.txt` the second command reports all 300 episodes identical to the published run. With newer torch or numpy a few episodes can end differently (14 of 300 with torch 2.16 and numpy 2.5.5); the crash counts stay within one or two. Full instructions: [docs/REPRODUCE.md](docs/REPRODUCE.md) and [docs/RETRAINING.md](docs/RETRAINING.md). Figures: `python tools/make_figures.py` (writes `docs/figures/` from `results/` only).
 
 ## Trained models
 

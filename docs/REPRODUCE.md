@@ -9,7 +9,7 @@ Two routes. Every result in `results/retrain_nov2026/` was produced with the fir
 **A. Current Python, simulator on `PYTHONPATH`** (used for all November results; Python 3.13, numpy 2.5, torch 2.15, numba 0.68):
 
 ```bash
-pip install -r requirements-dev.txt numba "gym==0.26.2" pillow pyglet
+pip install -r requirements-dev.txt -c constraints.txt numba "gym==0.26.2" pillow pyglet
 git clone https://github.com/f1tenth/f1tenth_gym.git ../f1tenth_gym && git -C ../f1tenth_gym checkout 4fdb9c7
 export PYTHONPATH=$PWD/../f1tenth_gym/gym:$PWD/src/f1tenth_research
 python -m pytest -q tests          # 83 tests; without the simulator on PYTHONPATH one is skipped
@@ -44,7 +44,7 @@ python experiments/e1_e2_calibration.py -n 100 --grips 0.4 --n-boot 0 \
 python tools/compare_runs.py /tmp/repro results/retrain_nov2026/real/slipdr/seed0/nominal/e1_e2/run
 ```
 
-Expected: crash counts Oracle 2, φ 41, Blind 86 of 100, and all 300 episodes identical (checked Nov 13 and Dec 1, 2026). In the Docker image (route B) the crash counts and every episode's outcome and length match too, but some floating-point columns differ in the last digits (older numpy and torch), so `compare_runs.py` reports fewer than 300 identical in every column.
+Expected: crash counts Oracle 2, φ 41, Blind 86 of 100, and all 300 episodes identical (checked Nov 13 and Dec 1, 2026, and Dec 20 with torch 2.15.0 and numpy 2.5.3). With torch 2.16 and numpy 2.5.5 instead, 14 of 300 episodes end differently (Oracle 1, φ 42, Blind 86), so install with `-c constraints.txt` before comparing. In the Docker image (route B) the crash counts and every episode's outcome and length match too, but some floating-point columns differ in the last digits (older numpy and torch), so `compare_runs.py` reports fewer than 300 identical in every column.
 
 ## 3. Train
 

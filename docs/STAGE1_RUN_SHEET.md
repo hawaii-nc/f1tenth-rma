@@ -12,6 +12,12 @@ One page to take to the lab. Background and pass criterion: [REAL_CAR_PROBE_PLAN
 
 ## 2. Checks before the first trial
 
+In every terminal on the car, first run the same setup as `deploy/start_rma.sh`; without the domain ID a shell sees no topics:
+
+```bash
+source /opt/ros/foxy/setup.bash && source ~/ws/install/local_setup.bash && export ROS_DOMAIN_ID=20
+```
+
 | Check | Command | Write down |
 |---|---|---|
 | Car stack up | `ros2 launch f1tenth_unlv_veh stack_aeb_launch.py` | |

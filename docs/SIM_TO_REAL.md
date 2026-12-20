@@ -11,7 +11,7 @@ Written Nov 4, 2026, with amendments 8 and 8b. **Results: RESULTS_NOV2026.md sec
 | LiDAR noise | `observation` config | Gaussian σ = 0.02 (normalized), 5% beam dropout |
 | Map-agnostic observation | env + node | 108 LiDAR beams + 5 motion signals; no map, pose or raceline |
 | Drift spawns | `drift_spawn_prob` | 30% of training episodes start with a heading error |
-| Deployment safety margin | `rma_deployment_node.py` | walls seen 0.10 m closer; optional speed shield; R2 dead-man switch |
+| Deployment safety margin | `rma_deployment_node.py` | walls seen 0.10 m closer; optional speed shield. The node has no dead-man of its own: it publishes `/drive` from the moment it starts, and the dead-man (R2 in July 2026) comes from the car's stack. Confirm which button gates `/drive` on VADER before running it (STAGE1_RUN_SHEET section 2) |
 
 ## 2. Mismatches between training and the car (found Nov 3–4)
 
